@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PublicationEntry } from "@/components/publications/publication-entry";
 import { PostList } from "@/components/ui/post-list";
 import { Section } from "@/components/ui/section";
+import { Tag } from "@/components/ui/tag";
 import { DocumentIcon } from "@/components/ui/icons";
 import { SocialIcons, socialIconLinkClass } from "@/components/ui/social-icons";
 import { news } from "@/content/news";
@@ -22,14 +23,14 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="flex flex-col gap-8 sm:flex-row-reverse sm:items-start">
+      <section className="flex flex-col gap-6 sm:flex-row sm:items-center">
         <Image
           src={profile.image.src}
           alt={profile.image.alt}
           width={profile.image.width}
           height={profile.image.height}
           priority
-          className="border-line size-36 shrink-0 rounded-full border object-cover sm:size-40"
+          className="border-line size-28 shrink-0 rounded-full border object-cover sm:size-32"
         />
 
         <div className="min-w-0">
@@ -51,7 +52,7 @@ export default function AboutPage() {
 
           {/* The CV is passed in rather than listed in `socials` because it
               only renders when the PDF is actually in public/. */}
-          <div className="mt-6">
+          <div className="mt-4">
             <SocialIcons
               trailing={
                 cvHref && (
@@ -77,20 +78,25 @@ export default function AboutPage() {
       </div>
 
       {profile.researchInterests.length > 0 && (
-        <Section title="research interests">
-          <ul className="space-y-2">
-            {profile.researchInterests.map((interest) => (
-              <li
-                key={interest}
-                className="text-ink-muted flex gap-3 text-sm leading-relaxed"
-              >
-                <span className="text-ink-faint" aria-hidden>
-                  &mdash;
-                </span>
-                <span>{interest}</span>
-              </li>
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Research interests">
+          {profile.researchInterests.map((interest) => (
+            <li key={interest}>
+              <Tag>{interest}</Tag>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {selectedPublications.length > 0 && (
+        <Section title="selected publications" href="/publications">
+          <div className="space-y-6">
+            {selectedPublications.map((publication) => (
+              <PublicationEntry
+                key={publication.key}
+                publication={publication}
+              />
             ))}
-          </ul>
+          </div>
         </Section>
       )}
 
@@ -127,19 +133,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-        </Section>
-      )}
-
-      {selectedPublications.length > 0 && (
-        <Section title="selected publications" href="/publications">
-          <div className="space-y-6">
-            {selectedPublications.map((publication) => (
-              <PublicationEntry
-                key={publication.key}
-                publication={publication}
-              />
-            ))}
-          </div>
         </Section>
       )}
 
