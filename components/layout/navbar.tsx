@@ -31,7 +31,7 @@ export function Navbar() {
         </Link>
 
         <div className="flex items-center gap-2">
-          <ul className="mr-2 hidden items-center gap-6 sm:flex">
+          <ul className="hidden items-center gap-2 sm:flex">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -41,8 +41,8 @@ export function Navbar() {
                   }
                   className={
                     isActive(pathname, item.href)
-                      ? "text-accent text-sm font-medium"
-                      : "text-ink-muted hover:text-ink text-sm transition-colors"
+                      ? "text-accent hover:bg-ink/5 inline-flex h-8 items-center rounded-md px-2 text-sm font-medium transition-colors"
+                      : "text-ink-muted hover:text-ink hover:bg-ink/5 inline-flex h-8 items-center rounded-md px-2 text-sm transition-colors"
                   }
                 >
                   {item.label}
