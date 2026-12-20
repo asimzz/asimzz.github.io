@@ -34,7 +34,7 @@ export function Navbar() {
                   }
                   className={
                     isActive(pathname, item.href)
-                      ? "text-accent inline-flex h-8 items-center rounded-md px-2 text-sm font-medium underline decoration-2 underline-offset-[6px]"
+                      ? "text-ink bg-accent-soft border-accent border-y-2 border-t-transparent rounded-md inline-flex h-8 items-center px-2 text-sm font-medium"
                       : "text-ink-muted hover:text-ink hover:bg-ink/5 inline-flex h-8 items-center rounded-md px-2 text-sm transition-colors"
                   }
                 >
@@ -78,7 +78,7 @@ export function Navbar() {
                 }
                 className={
                   isActive(pathname, item.href)
-                    ? "text-accent -mx-2 block rounded-md px-2 py-2 text-sm font-medium underline decoration-2 underline-offset-[6px]"
+                    ? "text-ink bg-accent-soft border-accent border-y-2 border-t-transparent rounded-md -mx-2 block px-2 py-1.5 text-sm font-medium"
                     : "text-ink-muted hover:text-ink hover:bg-ink/5 -mx-2 block rounded-md px-2 py-2 text-sm transition-colors"
                 }
               >
