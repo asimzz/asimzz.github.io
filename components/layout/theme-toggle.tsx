@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { FaMoon, FaSun } from "react-icons/fa6";
+import { LuMoon, LuSun } from "react-icons/lu";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -14,12 +14,12 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
       title="Toggle theme"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="text-ink-muted hover:text-accent hover:border-accent/40 border-line flex size-9 items-center justify-center rounded-full border transition-colors"
+      className="text-ink-muted hover:text-ink hover:bg-ink/5 flex size-8 items-center justify-center rounded-md transition-colors"
     >
       {/* Both icons render; the active colour scheme decides which is visible,
           so no post-hydration state is needed. */}
-      <FaMoon className="size-4 dark:hidden" aria-hidden />
-      <FaSun className="hidden size-4 dark:block" aria-hidden />
+      <LuMoon className="size-[18px] dark:hidden" aria-hidden />
+      <LuSun className="hidden size-[18px] dark:block" aria-hidden />
     </button>
   );
 }

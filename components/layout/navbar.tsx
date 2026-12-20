@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { FaBars, FaXmark } from "react-icons/fa6";
+import { LuMenu, LuX } from "react-icons/lu";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { nav, profile } from "@/content/site";
 
@@ -31,7 +31,7 @@ export function Navbar() {
         </Link>
 
         <div className="flex items-center gap-2">
-          <ul className="hidden items-center gap-6 sm:flex">
+          <ul className="mr-3 hidden items-center gap-6 sm:flex">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -59,12 +59,12 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="text-ink-muted hover:text-accent border-line flex size-9 items-center justify-center rounded-full border transition-colors sm:hidden"
+            className="text-ink-muted hover:text-ink hover:bg-ink/5 flex size-8 items-center justify-center rounded-md transition-colors sm:hidden"
           >
             {open ? (
-              <FaXmark className="size-4" aria-hidden />
+              <LuX className="size-[18px]" aria-hidden />
             ) : (
-              <FaBars className="size-4" aria-hidden />
+              <LuMenu className="size-[18px]" aria-hidden />
             )}
           </button>
         </div>
