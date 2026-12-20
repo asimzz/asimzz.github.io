@@ -24,11 +24,15 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const firstName = profile.name.split(" ")[0];
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  // The browser tab shows only the first name; shares and the feed keep the
+  // full name through openGraph and site.title.
   title: {
-    default: site.title,
-    template: `%s · ${site.title}`,
+    default: firstName,
+    template: `%s · ${firstName}`,
   },
   description: site.description,
   authors: [{ name: profile.name, url: siteUrl }],
