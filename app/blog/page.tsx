@@ -30,11 +30,8 @@ export default function BlogPage() {
           The ink is still drying.
         </h2>
         <p className="text-ink-muted mx-auto mt-4 max-w-md text-base leading-relaxed">
-          Notes on watermarking LLMs, breaking and securing AI agents, and what
-          it takes to ship trustworthy models are on their way.
-        </p>
-        <p className="text-ink-muted mx-auto mt-3 max-w-md text-base leading-relaxed">
-          Alongside them, something more personal: essays and reflections from
+          Notes on watermarking LLMs, securing AI agents, and shipping
+          trustworthy models are on their way, along with personal essays from
           life outside the lab.
         </p>
         <p className="text-ink-faint mt-8 text-sm">
