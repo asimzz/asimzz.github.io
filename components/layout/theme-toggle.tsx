@@ -18,8 +18,8 @@ export function ThemeToggle() {
     >
       {/* Both icons render; the active colour scheme decides which is visible,
           so no post-hydration state is needed. */}
-      <LuMoon className="size-[18px] dark:hidden" aria-hidden />
-      <LuSun className="hidden size-[18px] dark:block" aria-hidden />
+      <LuMoon className="size-4 translate-y-px dark:hidden" aria-hidden />
+      <LuSun className="hidden size-4 translate-y-px dark:block" aria-hidden />
     </button>
   );
 }

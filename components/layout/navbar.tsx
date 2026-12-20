@@ -31,7 +31,7 @@ export function Navbar() {
         </Link>
 
         <div className="flex items-center gap-2">
-          <ul className="mr-3 hidden items-center gap-6 sm:flex">
+          <ul className="mr-2 hidden items-center gap-6 sm:flex">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -62,9 +62,9 @@ export function Navbar() {
             className="text-ink-muted hover:text-ink hover:bg-ink/5 flex size-8 items-center justify-center rounded-md transition-colors sm:hidden"
           >
             {open ? (
-              <LuX className="size-[18px]" aria-hidden />
+              <LuX className="size-4" aria-hidden />
             ) : (
-              <LuMenu className="size-[18px]" aria-hidden />
+              <LuMenu className="size-4" aria-hidden />
             )}
           </button>
         </div>
