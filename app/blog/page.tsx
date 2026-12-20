@@ -4,13 +4,13 @@ import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Notes on research, machine learning, and engineering.",
+  description: "Notes on research and engineering, plus personal essays.",
   alternates: { canonical: "/blog" },
   // Without this the page inherits the root openGraph block, so shares would
   // show the site title instead of the page title.
   openGraph: {
     title: "Blog",
-    description: "Notes on research, machine learning, and engineering.",
+    description: "Notes on research and engineering, plus personal essays.",
     url: "/blog",
   },
 };
@@ -32,6 +32,10 @@ export default function BlogPage() {
         <p className="text-ink-muted mx-auto mt-4 max-w-md text-base leading-relaxed">
           Notes on watermarking LLMs, breaking and securing AI agents, and what
           it takes to ship trustworthy models are on their way.
+        </p>
+        <p className="text-ink-muted mx-auto mt-3 max-w-md text-base leading-relaxed">
+          Alongside them, something more personal: essays and reflections from
+          life outside the lab.
         </p>
         <p className="text-ink-faint mt-8 text-sm">
           Until then, the{" "}
