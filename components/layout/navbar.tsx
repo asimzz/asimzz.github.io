@@ -34,7 +34,7 @@ export function Navbar() {
                   }
                   className={
                     isActive(pathname, item.href)
-                      ? "text-accent hover:bg-ink/5 inline-flex h-8 items-center rounded-md px-2 text-sm font-medium transition-colors"
+                      ? "text-accent bg-accent-soft inline-flex h-8 items-center rounded-md px-2 text-sm font-medium transition-colors"
                       : "text-ink-muted hover:text-ink hover:bg-ink/5 inline-flex h-8 items-center rounded-md px-2 text-sm transition-colors"
                   }
                 >
@@ -78,8 +78,8 @@ export function Navbar() {
                 }
                 className={
                   isActive(pathname, item.href)
-                    ? "text-accent block py-2 text-sm font-medium"
-                    : "text-ink-muted hover:text-ink block py-2 text-sm transition-colors"
+                    ? "text-accent bg-accent-soft -mx-2 block rounded-md px-2 py-2 text-sm font-medium"
+                    : "text-ink-muted hover:text-ink hover:bg-ink/5 -mx-2 block rounded-md px-2 py-2 text-sm transition-colors"
                 }
               >
                 {item.label}
