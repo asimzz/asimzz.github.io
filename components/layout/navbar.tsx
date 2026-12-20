@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { LuMenu, LuX } from "react-icons/lu";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { nav, profile } from "@/content/site";
+import { nav } from "@/content/site";
 
 function isActive(pathname: string, href: string): boolean {
   // trailingSlash: true means pathname always ends in "/".
@@ -21,15 +21,8 @@ export function Navbar() {
     <header className="border-line bg-canvas/85 sticky top-0 z-40 border-b backdrop-blur-md">
       <nav
         aria-label="Main"
-        className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4"
+        className="mx-auto flex max-w-3xl items-center justify-end px-6 py-4"
       >
-        <Link
-          href="/"
-          className="hover:text-accent font-serif text-lg font-semibold tracking-tight transition-colors"
-        >
-          {profile.name}
-        </Link>
-
         <div className="flex items-center gap-2">
           <ul className="hidden items-center gap-2 sm:flex">
             {nav.map((item) => (
