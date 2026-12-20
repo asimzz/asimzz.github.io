@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/ui/page-header";
-import { PostList } from "@/components/ui/post-list";
-import { getPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -16,16 +15,35 @@ export const metadata: Metadata = {
   },
 };
 
+// ponytail: posts are hidden behind a static placeholder; bring back
+// <PostList posts={getPosts()} /> when the first real post is ready.
 export default function BlogPage() {
-  const posts = getPosts();
-
   return (
     <>
-      <PageHeader
-        title="blog"
-        description="Notes on research, machine learning, and engineering."
-      />
-      <PostList posts={posts} />
+      <PageHeader title="blog" />
+
+      <section className="border-line bg-surface rounded-lg border px-6 py-12 text-center sm:px-10">
+        <p className="text-accent font-mono text-xs tracking-widest uppercase">
+          coming soon
+        </p>
+        <h2 className="mt-4 font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+          The ink is still drying.
+        </h2>
+        <p className="text-ink-muted mx-auto mt-4 max-w-md text-base leading-relaxed">
+          Notes on watermarking LLMs, breaking and securing AI agents, and what
+          it takes to ship trustworthy models are on their way.
+        </p>
+        <p className="text-ink-faint mt-8 text-sm">
+          Until then, the{" "}
+          <Link
+            href="/publications"
+            className="text-accent underline decoration-1 underline-offset-2"
+          >
+            papers
+          </Link>{" "}
+          tell the longer story.
+        </p>
+      </section>
     </>
   );
 }

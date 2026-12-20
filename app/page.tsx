@@ -1,21 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PublicationEntry } from "@/components/publications/publication-entry";
-import { PostList } from "@/components/ui/post-list";
 import { Section } from "@/components/ui/section";
 import { DocumentIcon } from "@/components/ui/icons";
 import { SocialIcons, socialIconLinkClass } from "@/components/ui/social-icons";
 import { news } from "@/content/news";
 import { profile } from "@/content/site";
 import { formatMonth } from "@/lib/content";
-import { getLatestPosts } from "@/lib/posts";
 import { getCvHref } from "@/lib/cv";
 import { Mdx } from "@/lib/mdx";
 import { getFeaturedProjects } from "@/lib/projects";
 import { getSelectedPublications } from "@/lib/publications";
 
 export default function AboutPage() {
-  const latestPosts = getLatestPosts(3);
   const selectedPublications = getSelectedPublications();
   const featuredProjects = getFeaturedProjects();
   const cvHref = getCvHref();
@@ -162,12 +159,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-        </Section>
-      )}
-
-      {latestPosts.length > 0 && (
-        <Section title="latest posts" href="/blog">
-          <PostList posts={latestPosts} showTags={false} />
         </Section>
       )}
     </>
