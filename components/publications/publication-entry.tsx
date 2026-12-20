@@ -21,7 +21,18 @@ export function PublicationEntry({
   return (
     <article className="border-line border-b pb-6 last:border-b-0">
       <h3 className="font-serif text-base leading-snug font-semibold tracking-tight">
-        {publication.title}
+        {publication.links[0] ? (
+          <a
+            href={publication.links[0].href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-accent transition-colors"
+          >
+            {publication.title}
+          </a>
+        ) : (
+          publication.title
+        )}
       </h3>
 
       {publication.authors.length > 0 && (
