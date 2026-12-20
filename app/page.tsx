@@ -3,7 +3,6 @@ import Link from "next/link";
 import { PublicationEntry } from "@/components/publications/publication-entry";
 import { PostList } from "@/components/ui/post-list";
 import { Section } from "@/components/ui/section";
-import { Tag } from "@/components/ui/tag";
 import { DocumentIcon } from "@/components/ui/icons";
 import { SocialIcons, socialIconLinkClass } from "@/components/ui/social-icons";
 import { news } from "@/content/news";
@@ -78,13 +77,21 @@ export default function AboutPage() {
       </div>
 
       {profile.researchInterests.length > 0 && (
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Research interests">
-          {profile.researchInterests.map((interest) => (
-            <li key={interest}>
-              <Tag>{interest}</Tag>
-            </li>
-          ))}
-        </ul>
+        <Section title="research interests">
+          <ul className="space-y-2">
+            {profile.researchInterests.map((interest) => (
+              <li
+                key={interest}
+                className="text-ink-muted flex gap-3 text-sm leading-relaxed"
+              >
+                <span className="text-ink-faint" aria-hidden>
+                  &mdash;
+                </span>
+                <span>{interest}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
       )}
 
       {selectedPublications.length > 0 && (
